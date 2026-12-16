@@ -127,6 +127,28 @@ const PROJECTS = [
     link: null,
   },
   {
+    name: 'Azaad Gainde Path', status: 'live',
+    subFr: 'Site Web — Transport & Fret, Michigan', subEn: 'Website — Trucking & Freight, Michigan',
+    descFr: 'Site web professionnel pour une entreprise de transport routier et de fret basée à Warren, Michigan. Demandes de devis en ligne pour les expéditeurs, et section recrutement pour les chauffeurs CDL.',
+    descEn: 'Professional website for a trucking and freight company based in Warren, Michigan. Online quote requests for shippers, plus a recruitment section for CDL drivers.',
+    logo: null, logoBg: '#1a0f08',
+    accentColor: '#f97316',
+    tags: ['Website', 'Freight', 'Trucking', 'Michigan'],
+    features: { fr: ['Demande de devis en ligne', 'Recrutement chauffeurs', 'Page services', 'Page carrières', 'Formulaire de contact', 'Basé à Warren, MI'], en: ['Online quote request', 'Driver recruitment', 'Services page', 'Careers page', 'Contact form', 'Based in Warren, MI'] },
+    link: 'https://www.azaadgaindepath.com',
+  },
+  {
+    name: 'Baba Hamdy', status: 'live',
+    subFr: 'Site Web', subEn: 'Website',
+    descFr: 'Site web conçu et développé par AmdyLabs.',
+    descEn: 'Website designed and built by AmdyLabs.',
+    logo: null, logoBg: '#081a1a',
+    accentColor: '#14b8a6',
+    tags: ['Website', 'Web Design'],
+    features: { fr: ['Design sur mesure', 'Adapté au mobile', 'Domaine personnalisé'], en: ['Custom design', 'Mobile-friendly', 'Custom domain'] },
+    link: 'https://babahamdy.com',
+  },
+  {
     name: 'Mon Livreur', status: 'dev',
     subFr: 'Livraison & Logistique', subEn: 'Delivery & Logistics',
     descFr: '"Livrer plus vite, plus loin, pour vous." Plateforme complète de livraison et logistique en temps réel pour les entreprises africaines. Dispatch intelligent, suivi GPS et notifications WhatsApp.',
@@ -153,7 +175,11 @@ export default function ProjectsPage() {
         </div>
       )}
       <div style={{ position: 'relative', width: 160, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <Image src={p.logo} alt={p.name} width={160} height={64} style={{ objectFit: 'contain', width: '100%', height: 'auto' }} />
+        {p.logo ? (
+          <Image src={p.logo} alt={p.name} width={160} height={64} style={{ objectFit: 'contain', width: '100%', height: 'auto' }} />
+        ) : (
+          <span style={{ fontFamily: 'Syne, system-ui', fontWeight: 800, fontSize: 26, letterSpacing: '-0.02em', textAlign: 'center', lineHeight: 1.1, color: p.accentColor, textTransform: 'uppercase' }}>{p.name}</span>
+        )}
       </div>
       <span style={{
         background: p.status === 'live' ? 'rgba(0,200,83,0.15)' : p.status === 'soon' ? 'rgba(0,200,83,0.12)' : 'rgba(255,255,255,0.1)',
