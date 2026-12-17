@@ -10,7 +10,7 @@ const T = {
     sub: 'De vraies solutions pour de vraies problèmes — des systèmes de caisse aux applications mobiles, partout dans le monde.',
     live: 'En ligne', dev: 'En développement', soon: 'Bientôt disponible',
     similarBtn: 'Construire quelque chose de similaire',
-    visitBtn: 'Visiter rigcoach.com',
+    visitBtn: 'Visiter',
     moreTag: 'Et bien plus', moreTitle1: 'TOUJOURS EN', moreTitle2: 'CONSTRUCTION',
     moreSub: 'AMDY LABS construit continuellement de nouvelles solutions pour des entrepreneurs et entreprises partout dans le monde.',
     others: [
@@ -26,7 +26,7 @@ const T = {
     sub: 'Real solutions for real problems — from POS systems to mobile apps, built for entrepreneurs worldwide.',
     live: 'Live', dev: 'In Development', soon: 'Coming soon · iPhone & Android',
     similarBtn: 'Build something similar',
-    visitBtn: 'Visit rigcoach.com',
+    visitBtn: 'Visit',
     moreTag: 'And more', moreTitle1: 'ALWAYS', moreTitle2: 'BUILDING',
     moreSub: 'AMDY LABS continuously builds new solutions for entrepreneurs and businesses worldwide.',
     others: [
@@ -105,13 +105,13 @@ const PROJECTS = [
     subFr: 'Cargo & Logistique — Detroit · Dakar · Mondial', subEn: 'Cargo & Logistics — Detroit · Dakar · Worldwide',
     taglineFr: 'Detroit. Dakar. Partout.',
     taglineEn: 'Detroit. Dakar. Worldwide.',
-    descFr: 'Service de cargo et logistique internationale reliant Detroit, Dakar et le monde. Envoi de colis, fret aérien et maritime, dédouanement et livraison porte-à-porte entre les États-Unis et l\'Afrique.',
-    descEn: 'International cargo and logistics service connecting Detroit, Dakar and the world. Parcel shipping, air and sea freight, customs clearance and door-to-door delivery between the US and Africa.',
+    descFr: 'Cargo et logistique reliant Detroit (USA) et Dakar (Sénégal) : « Cargo personnel. Soin professionnel. » Envoi de colis personnels, fret aérien sur devis, achat en ligne avec réception et réexpédition. Expédition de véhicules et de conteneurs bientôt disponible.',
+    descEn: 'Cargo and logistics connecting Detroit, USA and Dakar, Senegal: "Personal cargo. Professional care." Personal package shipping, air cargo by quote, and buy-online receiving and forwarding. Vehicle and container shipping coming soon.',
     logo: '/logo-d3ex.png', logoBg: '#f8f9fa',
     accentColor: '#c8102e',
     tags: ['Cargo', 'Logistics', 'USA', 'Afrique', 'Detroit'],
-    features: { fr: ['Fret aérien & maritime', 'Suivi en temps réel', 'Dédouanement', 'Livraison porte-à-porte', 'Detroit ↔ Dakar', 'Service mondial'], en: ['Air & sea freight', 'Real-time tracking', 'Customs clearance', 'Door-to-door delivery', 'Detroit ↔ Dakar', 'Worldwide service'] },
-    link: 'https://d3express.com',
+    features: { fr: ['Colis personnels', 'Fret aérien sur devis', 'Achat en ligne & réexpédition', 'Véhicules (bientôt)', 'Conteneurs (bientôt)', 'Detroit ↔ Dakar'], en: ['Personal packages', 'Air cargo by quote', 'Buy-online forwarding', 'Vehicles (coming soon)', 'Containers (coming soon)', 'Detroit ↔ Dakar'] },
+    link: 'https://d3ex.net',
   },
   {
     name: 'RigCoach Fleet', status: 'soon',
@@ -138,14 +138,15 @@ const PROJECTS = [
     link: 'https://www.azaadgaindepath.com',
   },
   {
-    name: 'Baba Hamdy', status: 'live',
-    subFr: 'Site Web', subEn: 'Website',
-    descFr: 'Site web conçu et développé par AmdyLabs.',
-    descEn: 'Website designed and built by AmdyLabs.',
+    name: 'Baba Hamdy', status: 'soon',
+    statusLabel: { fr: 'Bientôt disponible', en: 'Coming soon' },
+    subFr: 'Site Web — Artiste musical, Dakar', subEn: 'Website — Music Artist, Dakar',
+    descFr: 'Site officiel de Baba Hamdy, artiste musical de Dakar : « Ma musique, mes productions, mon histoire. » Page « bientôt disponible » avec compte à rebours, bilingue FR/EN, conçue et développée par AmdyLabs.',
+    descEn: 'Official website for Baba Hamdy, a music artist from Dakar: "My music, my productions, my story." Coming-soon page with countdown, bilingual FR/EN, designed and built by AmdyLabs.',
     logo: null, cover: '/project-babahamdy.webp', logoBg: '#041513',
     accentColor: '#14b8a6',
-    tags: ['Website', 'Web Design'],
-    features: { fr: ['Design sur mesure', 'Adapté au mobile', 'Domaine personnalisé'], en: ['Custom design', 'Mobile-friendly', 'Custom domain'] },
+    tags: ['Website', 'Music', 'Dakar', 'Bilingual'],
+    features: { fr: ['Page bientôt disponible', 'Compte à rebours', 'Bilingue FR / EN', 'Aperçu privé', 'Design sur mesure', 'Domaine personnalisé'], en: ['Coming-soon page', 'Countdown timer', 'Bilingual FR / EN', 'Private preview', 'Custom design', 'Custom domain'] },
     link: 'https://babahamdy.com',
   },
   {
@@ -199,7 +200,7 @@ export default function ProjectsPage() {
         border: `1px solid ${p.status === 'live' ? 'rgba(0,230,118,0.3)' : p.status === 'soon' ? 'rgba(0,200,83,0.3)' : 'rgba(255,255,255,0.2)'}`,
         borderRadius: 20, padding: '5px 14px', fontSize: 11, fontWeight: 700, position: 'relative', textAlign: 'center'
       }}>
-        {p.status === 'live' ? t.live : p.status === 'soon' ? t.soon : t.dev}
+        {p.status === 'live' ? t.live : p.status === 'soon' ? ('statusLabel' in p && p.statusLabel ? p.statusLabel[lang === 'fr' ? 'fr' : 'en'] : t.soon) : t.dev}
       </span>
       {p.link && (
         <a href={p.link} target="_blank" rel="noreferrer" style={{ color: 'rgba(255,255,255,0.4)', fontSize: 11, textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 4, position: 'relative' }}>
@@ -268,7 +269,7 @@ export default function ProjectsPage() {
                 </div>
                 {p.status === 'soon' && p.link ? (
                   <a href={p.link} target="_blank" rel="noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: p.accentColor, color: '#fff', padding: '11px 22px', borderRadius: 8, fontWeight: 700, fontSize: 13, textDecoration: 'none', alignSelf: 'flex-start', boxShadow: `0 4px 20px ${p.accentColor}40` }}>
-                    {t.visitBtn} <ExternalLink size={13} />
+                    {t.visitBtn} {p.link.replace('https://www.', '').replace('https://', '')} <ExternalLink size={13} />
                   </a>
                 ) : (
                   <Link href="/contact" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: p.accentColor, color: '#fff', padding: '11px 22px', borderRadius: 8, fontWeight: 700, fontSize: 13, textDecoration: 'none', alignSelf: 'flex-start', boxShadow: `0 4px 20px ${p.accentColor}40` }}>
