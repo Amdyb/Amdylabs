@@ -94,7 +94,7 @@ const PROJECTS = [
     taglineEn: 'African ride-hailing reimagined',
     descFr: 'Plateforme de VTC à commission zéro pour les marchés africains. Les conducteurs gardent 100% de leurs revenus. Mise en relation directe entre passagers et chauffeurs, paiements mobiles intégrés et tarifs transparents.',
     descEn: 'Zero-commission ride-hailing platform for African markets. Drivers keep 100% of their earnings. Direct passenger-to-driver matching, integrated mobile payments and transparent fares.',
-    logo: '/logo-clicktaxi.png', logoBg: '#0a1a3a',
+    logo: '/logo-clicktaxi.png', cover: '/project-clicktaxi.webp', logoBg: '#0a2a6e',
     accentColor: '#f59e0b',
     tags: ['React Native', 'Maps API', 'Mobile Money', 'Sénégal'],
     features: { fr: ['Commission 0%', 'Paiement mobile', 'Suivi GPS temps réel', 'Tarifs transparents', 'iOS & Android', 'Mise en relation directe'], en: ['0% commission', 'Mobile payments', 'Real-time GPS tracking', 'Transparent fares', 'iOS & Android', 'Direct matching'] },
