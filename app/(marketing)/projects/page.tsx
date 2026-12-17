@@ -120,7 +120,7 @@ const PROJECTS = [
     taglineEn: 'Fleet under control, driver in the seat',
     descFr: 'Module flotte pour transporteurs et owner-operators. Tableau de bord transporteur en temps réel, assignation de chargements, suivi GPS, documents de conformité et rapports de paie — tout relié à l\'app RigCoach du chauffeur.',
     descEn: 'Fleet module for carriers and owner-operators. Real-time carrier dashboard, load assignment, GPS tracking, compliance documents and pay statements — all connected to the driver\'s RigCoach app.',
-    logo: '/logo-rigcoach.png', logoBg: '#0a1628',
+    logo: '/logo-rigcoach.png', cover: '/project-rigcoachfleet.webp', logoBg: '#050c1f',
     accentColor: '#00c853',
     tags: ['React Native', 'Expo', 'Supabase', 'USA', 'Trucking'],
     features: { fr: ['Tableau de bord transporteur', 'Assignation de chargements', 'Suivi GPS temps réel', 'Documents de conformité DOT', 'Rapports de paie', 'Relié à l\'app chauffeur'], en: ['Carrier dashboard', 'Load assignment', 'Real-time GPS tracking', 'DOT compliance docs', 'Pay statements', 'Linked to driver app'] },
