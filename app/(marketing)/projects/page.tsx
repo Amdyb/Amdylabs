@@ -167,7 +167,7 @@ export default function ProjectsPage() {
 
   // Helper — logo panel (shared left/right)
   const LogoPanel = ({ p }: { p: typeof PROJECTS[0] }) => (
-    <div style={{ background: p.logoBg, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: 'cover' in p && p.cover ? '0 0 28px' : 40, gap: 16, minHeight: 280, position: 'relative', overflow: 'hidden' }}>
+    <div style={{ background: p.logoBg, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: 'cover' in p && p.cover ? '0 0 28px' : 30, gap: 16, minHeight: 280, position: 'relative', overflow: 'hidden' }}>
       {/* blurred copy of the cover image fills the panel behind the full image */}
       {'cover' in p && p.cover && (
         <div style={{ position: 'absolute', inset: 0, opacity: 0.55 }}>
@@ -185,9 +185,9 @@ export default function ProjectsPage() {
           <Image src={p.cover} alt={p.name} fill sizes="320px" style={{ objectFit: 'cover' }} />
         </div>
       ) : (
-      <div style={{ position: 'relative', width: 160, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div style={{ position: 'relative', width: 260, maxWidth: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         {p.logo ? (
-          <Image src={p.logo} alt={p.name} width={160} height={64} style={{ objectFit: 'contain', width: '100%', height: 'auto' }} />
+          <Image src={p.logo} alt={p.name} width={520} height={520} sizes="260px" style={{ objectFit: 'contain', width: '100%', height: 'auto', borderRadius: 18 }} />
         ) : (
           <span style={{ fontFamily: 'Syne, system-ui', fontWeight: 800, fontSize: 26, letterSpacing: '-0.02em', textAlign: 'center', lineHeight: 1.1, color: p.accentColor, textTransform: 'uppercase' }}>{p.name}</span>
         )}
