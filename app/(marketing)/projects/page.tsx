@@ -131,7 +131,7 @@ const PROJECTS = [
     subFr: 'Site Web — Transport & Fret, Michigan', subEn: 'Website — Trucking & Freight, Michigan',
     descFr: 'Site web professionnel pour une entreprise de transport routier et de fret basée à Warren, Michigan. Demandes de devis en ligne pour les expéditeurs, et section recrutement pour les chauffeurs CDL.',
     descEn: 'Professional website for a trucking and freight company based in Warren, Michigan. Online quote requests for shippers, plus a recruitment section for CDL drivers.',
-    logo: null, logoBg: '#1a0f08',
+    logo: null, cover: '/project-azaadgaindepath.webp', logoBg: '#0a1128',
     accentColor: '#f97316',
     tags: ['Website', 'Freight', 'Trucking', 'Michigan'],
     features: { fr: ['Demande de devis en ligne', 'Recrutement chauffeurs', 'Page services', 'Page carrières', 'Formulaire de contact', 'Basé à Warren, MI'], en: ['Online quote request', 'Driver recruitment', 'Services page', 'Careers page', 'Contact form', 'Based in Warren, MI'] },
@@ -142,7 +142,7 @@ const PROJECTS = [
     subFr: 'Site Web', subEn: 'Website',
     descFr: 'Site web conçu et développé par AmdyLabs.',
     descEn: 'Website designed and built by AmdyLabs.',
-    logo: null, logoBg: '#081a1a',
+    logo: null, cover: '/project-babahamdy.webp', logoBg: '#041513',
     accentColor: '#14b8a6',
     tags: ['Website', 'Web Design'],
     features: { fr: ['Design sur mesure', 'Adapté au mobile', 'Domaine personnalisé'], en: ['Custom design', 'Mobile-friendly', 'Custom domain'] },
@@ -167,13 +167,24 @@ export default function ProjectsPage() {
 
   // Helper — logo panel (shared left/right)
   const LogoPanel = ({ p }: { p: typeof PROJECTS[0] }) => (
-    <div style={{ background: p.logoBg, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: 40, gap: 16, minHeight: 280, position: 'relative', overflow: 'hidden' }}>
+    <div style={{ background: p.logoBg, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: 'cover' in p && p.cover ? '0 0 28px' : 40, gap: 16, minHeight: 280, position: 'relative', overflow: 'hidden' }}>
+      {/* blurred copy of the cover image fills the panel behind the full image */}
+      {'cover' in p && p.cover && (
+        <div style={{ position: 'absolute', inset: 0, opacity: 0.55 }}>
+          <Image src={p.cover} alt="" fill sizes="320px" style={{ objectFit: 'cover', filter: 'blur(22px)', transform: 'scale(1.25)' }} />
+        </div>
+      )}
       {/* screenshot strip for RigCoach */}
       {'screenshot' in p && p.screenshot && (
         <div style={{ position: 'absolute', inset: 0, opacity: 0.13 }}>
           <Image src={p.screenshot} alt="" fill style={{ objectFit: 'cover', objectPosition: 'top' }} />
         </div>
       )}
+      {'cover' in p && p.cover ? (
+        <div style={{ position: 'relative', width: '100%', aspectRatio: '4 / 3' }}>
+          <Image src={p.cover} alt={p.name} fill sizes="320px" style={{ objectFit: 'cover' }} />
+        </div>
+      ) : (
       <div style={{ position: 'relative', width: 160, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         {p.logo ? (
           <Image src={p.logo} alt={p.name} width={160} height={64} style={{ objectFit: 'contain', width: '100%', height: 'auto' }} />
@@ -181,6 +192,7 @@ export default function ProjectsPage() {
           <span style={{ fontFamily: 'Syne, system-ui', fontWeight: 800, fontSize: 26, letterSpacing: '-0.02em', textAlign: 'center', lineHeight: 1.1, color: p.accentColor, textTransform: 'uppercase' }}>{p.name}</span>
         )}
       </div>
+      )}
       <span style={{
         background: p.status === 'live' ? 'rgba(0,200,83,0.15)' : p.status === 'soon' ? 'rgba(0,200,83,0.12)' : 'rgba(255,255,255,0.1)',
         color: p.status === 'live' ? '#00e676' : p.status === 'soon' ? '#00c853' : 'rgba(255,255,255,0.6)',
