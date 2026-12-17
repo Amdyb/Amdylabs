@@ -174,12 +174,6 @@ export default function ProjectsPage() {
           <Image src={p.cover} alt="" fill sizes="320px" style={{ objectFit: 'cover', filter: 'blur(22px)', transform: 'scale(1.25)' }} />
         </div>
       )}
-      {/* screenshot strip for RigCoach */}
-      {'screenshot' in p && p.screenshot && (
-        <div style={{ position: 'absolute', inset: 0, opacity: 0.13 }}>
-          <Image src={p.screenshot} alt="" fill style={{ objectFit: 'cover', objectPosition: 'top' }} />
-        </div>
-      )}
       {'cover' in p && p.cover ? (
         <div style={{ position: 'relative', width: '100%', aspectRatio: '4 / 3' }}>
           <Image src={p.cover} alt={p.name} fill sizes="320px" style={{ objectFit: 'cover' }} />
